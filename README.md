@@ -1,120 +1,111 @@
-# Консольный блокнот на Ruby (SQLite)
-Небольшое консольное приложение для ведения заметок, ссылок и задач с локальным хранением в SQLite. Проект демонстрирует объектно‑ориентированный подход с наследованием, шаблонный метод, простую фабрику для создания записей и слой доступа к данным без сторонних ORM.
-Основной сценарий:
-- создание новой записи в консоли и сохранение её в БД;
-- чтение записей списком или по идентификатору с фильтрацией.
+# Notepad 2.0 📝
 
-Проект рассчитан на использование в терминале (Windows 10, RubyMine 2025.1.3) и Ruby 3.4.3.
-## Возможности
-- Три типа записей:
-    - Memo — многострочные заметки.
-    - Link — закладки с URL и описанием.
-    - Task — заготовка для задач.
+A console application for note-taking with SQLite database storage.
 
-- Хранение данных в файле SQLite (notepad.sqlite).
-- Просмотр записей списком или по id, базовая фильтрация по типу и ограничение количества.
-- Читаемый вывод в консоль с датой создания.
+## Description
 
-## Архитектура и ключевые идеи
-- Базовый класс Post:
-    - задаёт общий контракт для всех записей: чтение из консоли, представление в строках, сериализация в/из БД;
-    - инкапсулирует работу с SQLite (подключение, сохранение, выборка, поиск по базе).
+**Notepad 2.0** is a multifunctional command-line notebook that allows you to create and manage different types of entries: notes, tasks with deadlines, and bookmarks (links).
 
-- Наследники:
-    - Memo — переопределяет ввод многострочного текста и преобразование к строкам;
-    - Link — добавляет поле url и своё отображение;
-    - Task — заготовка под задачи (например, сроки, статус).
+## Features
 
-- Паттерны:
-    - Шаблонный метод — Post определяет общий алгоритм, а наследники переопределяют шаги.
-    - Простая фабрика — создание экземпляра нужного подкласса по символьному типу.
+The application supports three types of entries:
 
-- CLI-утилиты:
-    - new_post.rb — создание новой записи;
-    - read.rb — чтение из БД с парсингом аргументов через OptionParser.
+- **Memo** - text notes of arbitrary content
+- **Task** - tasks with due dates
+- **Link** - bookmarks with URLs and descriptions
 
-- Мини‑ORM вручную:
-    - сериализация объектов в хеш для БД и обратно;
-    - маппинг общих полей и специфичных полей подклассов.
+## Technologies and Skills Used
 
-## Технологии и стек
-- Язык: Ruby 3.4.3 (system Ruby).
-- База данных: SQLite.
-- Библиотеки: sqlite3, date, optparse.
-- Среда разработки: Windows 10, RubyMine 2025.1.3.
+### Languages and Tools
+- **Ruby 3.4.5** - primary development language
+- **SQLite3** - database for storing entries
 
-## Требования
-- Установленный Ruby 3.4.3.
-- Установленный гем sqlite3.
-- Доступ на запись в каталог проекта.
+### Applied Programming Concepts
 
-Установка sqlite3 на Windows:
-``` bash
-gem install sqlite3
-```
-## Установка и запуск
-1. Склонируйте репозиторий и перейдите в каталог проекта.
-2. Установите зависимости (как минимум sqlite3):
-``` bash
-gem install sqlite3
-```
-1. Создание новой записи (запускается интерактивно):
-``` bash
+1. **OOP (Object-Oriented Programming)**
+    - Class inheritance (base class `Post` and subclasses `Memo`, `Task`, `Link`)
+    - Data encapsulation
+    - Polymorphism through method overriding
+
+2. **Database Operations**
+    - SQLite3 integration
+    - CRUD operations (Create, Read)
+    - Parameterized SQL queries
+    - Dynamic query building
+
+3. **Command-Line Argument Parsing**
+    - Using `OptionParser` library
+    - Processing flags: `--type`, `--id`, `--limit`
+
+4. **Date and Time Handling**
+    - Date formatting
+    - User input parsing
+    - Using `Time` and `Date` classes
+
+5. **Design Patterns**
+    - Factory Method (the `Post.create` method)
+    - Template Method (base methods in `Post`)
+
+## Usage
+
+### Creating a New Entry
+
+```bash
 ruby new_post.rb
 ```
-1. Чтение записей:
-``` bash
-# Отображение всех постов из БД
+
+The program will prompt you to select the entry type and enter data in interactive mode.
+
+### Reading Entries
+
+### Display all entries
+```bash
 ruby read.rb
-
-# Фильтрация по типу 
-ruby read.rb --type Memo
-
-# Фильтрация по ограничению количества
-ruby read.rb --limit 10
-
-# Поиск по идентификатору
+```
+### Display entry by ID
+```bash
 ruby read.rb --id 5
 ```
-Подсказка по аргументам:
-``` bash
-ruby read.rb --h
+### Display last 10 entries
+```bash
+ruby read.rb --limit 10
 ```
-Примечание: файл notepad.sqlite создаётся в корне проекта. Если файл отсутствует, он будет создан автоматически при первом сохранении, при условии наличия соответствующей логики в слое доступа к данным.
-## Структура проекта
-- post.rb — базовый класс, общий контракт и логика работы с SQLite (сохранение, выборки, общие поля).
-- memo.rb — реализация заметки (многострочный ввод, сериализация текста).
-- link.rb — реализация ссылки (url + краткое описание).
-- task.rb — заготовка для задач.
-- new_post.rb — консольный сценарий создания записей.
-- read.rb — консольный сценарий чтения/фильтрации записей.
+### Display only tasks
+```bash
+ruby read.rb --type Task
+```
+### Show help for parameters
+```bash
+ruby read.rb -h
+```
 
-## Формат данных и БД
-- Файл БД: notepad.sqlite (в корне проекта).
-- Таблица с записями хранит:
-    - общие поля (например, type, created_at, text);
-    - дополнительные поля зависят от типа (например, url для Link).
+## Project Structure
+notepad_2.0/
 
-- Преобразование объектов к БД и обратно идёт через to_db_hash и load_data:
-    - базовый класс формирует общую часть;
-    - наследники добавляют свои ключи (Memo — текст; Link — текст и url; Task — расширяемо).
+├── post.rb # Base class for all entry types
 
-## Потоки выполнения
-- Создание записи:
-    - запуск new_post.rb;
-    - выбор типа записи;
-    - ввод данных в консоли;
-    - сериализация в хеш и сохранение в SQLite.
+├── memo.rb # Class for text notes
 
-- Чтение записей:
-    - запуск read.rb с опциями;
-    - выборка: либо (id), либо (limit, type);
-    - восстановление объектов и вывод.
+├── task.rb # Class for tasks with deadlines
 
-## Навыки и подходы, продемонстрированные в проекте
-- Объектно‑ориентированное проектирование на Ruby (наследование, полиморфизм).
-- Паттерны: Шаблонный метод, Простая фабрика.
-- Мини‑слой доступа к данным без ORM, работа с sqlite3.
-- CLI-интерфейс с OptionParser (парсинг аргументов, помощь).
-- Работа с датами и форматированием вывода.
-- Разделение ответственности и расширяемая архитектура.
+├── link.rb # Class for bookmarks
+
+├── new_post.rb # Script for creating new entries
+
+├── read.rb # Script for reading entries
+
+└── notepad.sqlite # SQLite database
+
+## Database Schema
+
+The `posts` table contains the following fields:
+- `rowid` - unique identifier
+- `type` - entry type (Memo/Task/Link)
+- `created_at` - creation date and time
+- `text` - text content
+- `url` - URL address (for Link)
+- `due_date` - due date (for Task)
+
+## Author
+
+This project was created for educational purposes to demonstrate Ruby development skills.

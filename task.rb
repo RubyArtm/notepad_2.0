@@ -1,5 +1,9 @@
+# frozen_string_literal: true
+
 require 'date'
 
+# Task represents a to-do item with a due date.
+# It extends Post class to add deadline functionality for task management.
 class Task < Post
   def initialize
     super
@@ -8,19 +12,18 @@ class Task < Post
   end
 
   def read_from_console
-    puts 'Что необходимо сделать?'
-    @text = STDIN.gets.chomp
+    puts 'What needs to be done?'
+    @text = $stdin.gets.chomp
 
-    puts 'К какому числу? Укажите дату в формате ДД.ММ.ГГГГ, ' \
-           'например 12.07.2025'
-    input = STDIN.gets.chomp
+    puts 'By what date? Please enter the date in DD.MM.YYYY format.'
+    input = $stdin.gets.chomp
 
     @due_date = Date.parse(input)
   end
 
   def to_strings
-    deadline = "Крайний срок: #{@due_date.strftime('%Y.%m.%d')}"
-    time_string = "Создано: #{@created_at.strftime('%Y.%m.%d, %H:%M:%S')} \n\r"
+    deadline = "Deadline: #{@due_date.strftime('%Y.%m.%d')}"
+    time_string = "Created: #{@created_at.strftime('%Y.%m.%d, %H:%M:%S')} \n\r"
 
     [deadline, @text, time_string]
   end

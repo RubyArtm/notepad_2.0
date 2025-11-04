@@ -1,11 +1,16 @@
+# frozen_string_literal: true
+
+# Memo represents a simple text note entry.
+# It extends Post class to handle multi-line text notes that users can write
+# until they type 'end' to finish the entry.
 class Memo < Post
   def read_from_console
-    puts 'Новая заметка (что-бы закончить запись наберите "end" и нажмите Enter):'
+    puts 'New note (to finish writing, type "end" and press Enter):'
 
     line = nil
 
     until line == 'end'
-      line = STDIN.gets.chomp
+      line = $stdin.gets.chomp
       @text << line
     end
 
@@ -13,7 +18,7 @@ class Memo < Post
   end
 
   def to_strings
-    time_string = "Создано: #{@created_at.strftime('%Y.%m.%d, %H:%M:%S')}\n\r"
+    time_string = "Created: #{@created_at.strftime('%Y.%m.%d, %H:%M:%S')}\n\r"
 
     @text.unshift(time_string)
   end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative 'post'
 require_relative 'memo'
 require_relative 'link'
@@ -16,11 +18,11 @@ OptionParser.new do |opt|
     exit
   end
 
-  opt.on('--type <POST_TYPE>', 'какой тип постов показывать ' \
-    '(по умолчанию отображаются все посты)') { |o| options[:type] = o }
-  opt.on('--id <POST_ID>', 'отобразится один пост с заданным номером id') { |o| options[:id] = o }
-  opt.on('--limit <NUMBER>', 'количество последних постов будет отображено ' \
-    '(по умолчанию все)') { |o| options[:limit] = o }
+  opt.on('--type <POST_TYPE>', 'what type of posts to show' \
+    '(by default, all posts are displayed)') { |o| options[:type] = o }
+  opt.on('--id <POST_ID>', 'one post with the specified id number will be displayed') { |o| options[:id] = o }
+  opt.on('--limit <NUMBER>', 'the number of recent posts will be displayed' \
+    '(by default, all posts are displayed)') { |o| options[:limit] = o }
 end.parse!
 
 result = if options[:id].nil?
@@ -30,7 +32,7 @@ result = if options[:id].nil?
          end
 
 if result.is_a? Post
-  puts "Запись #{result.class.name}, id = #{options[:id]}"
+  puts "Post #{result.class.name}, id = #{options[:id]}"
 
   result.to_strings.each { |line| puts line }
 else

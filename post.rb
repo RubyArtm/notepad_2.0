@@ -1,8 +1,13 @@
+# frozen_string_literal: true
+
 require 'sqlite3'
 require 'date'
 
+# Post is a base class for different types of notepad entries.
+# It provides common functionality for creating, storing, and retrieving
+# posts from SQLite database, including Memo, Task, and Link types.
 class Post
-  SQLITE_DB_FILE = 'notepad.sqlite'.freeze
+  SQLITE_DB_FILE = 'notepad.sqlite'
 
   def self.post_types
     { 'Memo' => Memo, 'Task' => Task, 'Link' => Link }
@@ -25,6 +30,7 @@ class Post
     result = db.execute('SELECT * FROM posts WHERE  rowid = ?', id)
     db.close
     return nil if result.empty?
+
     result = result[0]
 
     post = create(result['type'])
@@ -38,28 +44,24 @@ class Post
     db.results_as_hash = false
 
     query = 'SELECT rowid, * FROM posts '
-    query += 'WHERE type = :type ' unless type.nil?
+    query += 'WHERE type = ? ' unless type.nil?
     query += 'ORDER by rowid DESC '
-    query += 'LIMIT :limit ' unless limit.nil?
+    query += 'LIMIT ? ' unless limit.nil?
 
-    statement = db.prepare query
+    bind_params = []
+    bind_params << type unless type.nil?
+    bind_params << limit unless limit.nil?
 
-    statement.bind_param('type', type) unless type.nil?
-    statement.bind_param('limit', limit) unless limit.nil?
+    result = db.execute(query, bind_params)
 
-    result = statement.execute!
-
-    statement.close
     db.close
 
     result
   end
 
-  def read_from_console
-  end
+  def read_from_console; end
 
-  def to_strings
-  end
+  def to_strings; end
 
   def load_data(data_hash)
     @created_at = DateTime.parse(data_hash['created_at'])
@@ -80,9 +82,7 @@ class Post
     post_hash = to_db_hash
 
     db.execute(
-      'INSERT INTO posts (' +
-      post_hash.keys.join(', ') +
-      ") VALUES (#{('?,' * post_hash.size).chomp(',')})",
+      "INSERT INTO posts (#{post_hash.keys.join(', ')}) VALUES (#{('?,' * post_hash.size).chomp(',')})",
       post_hash.values
     )
 

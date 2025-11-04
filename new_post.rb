@@ -1,13 +1,14 @@
+# frozen_string_literal: true
+
 require_relative 'post'
 require_relative 'memo'
 require_relative 'link'
 require_relative 'task'
 
-
-puts 'Привет, я твой блокнот!'
-puts 'Записываю новые записи в базу SQLite'
+puts "Hi, I'm your notebook!"
+puts 'Saving new notes to an SQLite database.'
 puts
-puts 'Что хотите записать в блокнот?'
+puts 'What do you want to save in your notebook?'
 
 choices = Post.post_types.keys
 
@@ -23,7 +24,6 @@ entry = Post.create(choices[choice])
 
 entry.read_from_console
 
-
 rowid = entry.save_to_db
 
-puts "Запись сохранена в базе, id = #{rowid}"
+puts "The entry is saved in the database, id = #{rowid}"
